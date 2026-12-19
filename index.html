@@ -173,7 +173,7 @@ h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; line-height:1.08; 
   position:relative;
 }
 .ticker-card::before{
-  content:"AO VIVO NA PLANILHA"; position:absolute; top:-11px; left:24px;
+  content:"EXEMPLO ILUSTRATIVO"; position:absolute; top:-11px; left:24px;
   background:var(--gold-500); color:var(--navy-950); font-family:var(--font-mono);
   font-size:10px; letter-spacing:0.1em; font-weight:700; padding:4px 10px; border-radius:3px;
 }
@@ -194,15 +194,16 @@ h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; line-height:1.08; 
   width:0%;
   animation:fillGauge 1.8s 0.4s cubic-bezier(.2,.8,.2,1) forwards;
 }
-@keyframes fillGauge{ to{ width:68%; } }
+@keyframes fillGauge{ to{ width:var(--fill,0%); } }
 .gauge-ceiling{
-  position:absolute; top:-7px; height:24px; width:2px; background:var(--gold-400); left:68%;
+  position:absolute; top:-7px; height:24px; width:2px; background:var(--gold-400); left:80%;
   box-shadow:0 0 8px rgba(255,195,77,0.7);
 }
 .gauge-ceiling::after{
   content:"TETO"; position:absolute; top:-20px; left:50%; transform:translateX(-50%);
   font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.06em; color:var(--gold-400);
 }
+.ticker-note{font-family:var(--font-mono); font-size:10.5px; line-height:1.5; color:rgba(244,241,232,0.45); margin-top:14px;}
 .gauge-labels{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10.5px; color:rgba(244,241,232,0.4);}
 .ticker-verdict{
   margin-top:20px; display:flex; align-items:center; gap:10px;
@@ -646,8 +647,8 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
 		</div>
 		<div class="r">
 		  <div class="lbl">Preço Teto</div>
-		  <!-- Teto mantido estático, mas o JS vai usar esse valor -->
-		  <div class="val teto" id="petr4-teto">R$ 120,67</div>
+		  <!-- O valor é escrito pelo JS a partir de precoTeto (uma única fonte) -->
+		  <div class="val teto" id="petr4-teto">R$ 43,50</div>
 		</div>
 		<div class="r">
 		  <div class="lbl">Upside</div>
@@ -669,6 +670,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
 		</span>
 		<span id="petr4-verdict-text">CALCULANDO...</span>
 	  </div>
+	  <p class="ticker-note">Exemplo ilustrativo: preço atual em tempo real (brapi.dev); preço teto calculado pelo método FCD em <span id="petr4-data">--/--/----</span> com premissas do autor. Cada investidor define as suas, e o resultado muda. Não é recomendação de compra ou venda.</p>
 	</div>
   </div>
 </header>
@@ -1352,7 +1354,10 @@ document.querySelectorAll('.faq-item').forEach(item=>{
   async function atualizarTickerLP() {
     // 1. Defina o ativo e o seu preço teto estático
     const ticker = 'PETR4';
-    const precoTeto = 43.65; 
+    const precoTeto = 43.50;              // preço teto do exemplo (atualize aqui)
+    const dataCalculo = '19/12/2026';     // data em que o teto foi calculado
+    const ESCALA = 1.25;                  // o marcador TETO fica em 1/ESCALA = 80% da barra
+    document.getElementById('petr4-data').innerText = dataCalculo;   // aparece mesmo se a API de preço falhar
 
     try {
       // 2. Busca o preço atual na API pública (brapi)
@@ -1362,7 +1367,7 @@ document.querySelectorAll('.faq-item').forEach(item=>{
 
       // 3. Cálculos Financeiros
       const upside = ((precoTeto / precoAtual) - 1) * 100;
-      const porcentagemBarra = Math.min((precoAtual / precoTeto) * 100, 100);
+      const porcentagemBarra = Math.min((precoAtual / (precoTeto * ESCALA)) * 100, 100);
 
       // 4. Formatando os valores para o padrão brasileiro (R$ 0,00)
       const precoFormatado = precoAtual.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1370,7 +1375,9 @@ document.querySelectorAll('.faq-item').forEach(item=>{
 
       // 5. Injetando os dados no HTML
       document.getElementById('petr4-price').innerText = `R$ ${precoFormatado}`;
-      document.getElementById('petr4-gauge').style.width = `${porcentagemBarra}%`;
+      document.getElementById('petr4-gauge').style.setProperty('--fill', `${porcentagemBarra}%`);
+      document.getElementById('petr4-teto').innerText = `R$ ${precoTeto.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('petr4-data').innerText = dataCalculo;
       
       const elUpside = document.getElementById('petr4-upside');
       const elVerdict = document.getElementById('petr4-verdict-text');
@@ -1380,14 +1387,14 @@ document.querySelectorAll('.faq-item').forEach(item=>{
       if (upside > 0) {
         elUpside.innerText = `+${upsideFormatado}`;
         elUpside.style.color = '#00ff88'; // Sua cor verde
-        elVerdict.innerText = 'ABAIXO DO PREÇO TETO';
+        elVerdict.innerText = 'ABAIXO DO TETO DO EXEMPLO';
         
         // Mantém o ícone de check
         elIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#060f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       } else {
         elUpside.innerText = `${upsideFormatado}`;
         elUpside.style.color = '#ff4444'; // Cor vermelha de alerta
-        elVerdict.innerText = 'ACIMA DO PREÇO TETO';
+        elVerdict.innerText = 'ACIMA DO TETO DO EXEMPLO';
         
         // Troca para um ícone de 'X' ou alerta
         elIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="#060f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
