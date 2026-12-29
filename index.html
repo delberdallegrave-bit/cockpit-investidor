@@ -670,7 +670,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
 		</span>
 		<span id="petr4-verdict-text">CALCULANDO...</span>
 	  </div>
-	  <p class="ticker-note">Exemplo ilustrativo: preço atual em tempo real (brapi.dev); preço teto calculado pelo método FCD em <span id="petr4-data">--/--/----</span> com premissas do autor. Cada investidor define as suas, e o resultado muda. Não é recomendação de compra ou venda.</p>
+	  <p class="ticker-note">Exemplo ilustrativo: cotação mais recente (brapi.dev), sujeita a atraso; preço teto calculado pelo método FCD em <span id="petr4-data">--/--/----</span> com premissas do autor. Cada investidor define as suas, e o resultado muda. Não é recomendação de compra ou venda.</p>
 	</div>
   </div>
 </header>
@@ -688,7 +688,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
     <span>Método <b>GORDON (GD)</b> — Crescimento de Proventos</span>
     <span>Método <b>PETER LYNCH</b> — PEG Ratio Ajustado</span>
     <span>Método <b>FCD</b> — Fluxo de Caixa Descontado</span>
-    <span>Radar de Ações e FIIs — Oportunidades em Tempo Real</span>
+    <span>Radar de Ações e FIIs — oportunidades a partir dos dados mais recentes buscados pelo robô</span>
   </div>
 </div>
 
@@ -718,7 +718,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
           <li><span class="mk">✓</span>O robô busca os dados do ativo na API — sem baixar nada da B3 manualmente.</li>
           <li><span class="mk">✓</span>Sete metodologias consagradas funcionam como instrumentos complementares e cruzam o resultado.</li>
           <li><span class="mk">✓</span>Você não precisa saber Excel nem VBA — só preencher suas premissas.</li>
-          <li><span class="mk">✓</span>Um painel único ("Score Consolidado") reúne os sinais dos métodos em uma visão por ativo.</li>
+          <li><span class="mk">✓</span>Um painel único ("Score Consolidado") reúne os sinais dos métodos em uma visão por ativo e mostra quais métodos tiveram os critérios atendidos.</li>
         </ul>
       </div>
     </div>
@@ -743,14 +743,14 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
 
     <!-- PRINT 1: Preço Teto de vários ativos + histórico de valuations -->
     <div class="demo-frame reveal">
-      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="cap">Valuation FCD — Preço Teto de dezenas de ativos, lado a lado</span></div>
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="cap">Valuation FCD — Preço Teto de dezenas de ativos, lado a lado · Somente no plano VIP</span></div>
       <img src="img/FCD.jpg" alt="Planilha de Fluxo de Caixa Descontado com premissas de crescimento, taxa de desconto e uma tabela de histórico com o preço teto calculado para dezenas de ativos diferentes." loading="lazy">
     </div>
-    <p class="demo-caption">Instrumento de precisão: <b>Fluxo de Caixa Descontado</b> com premissas 100% ajustáveis — e um histórico com o preço teto de cada ativo que você já calculou. <br> <b>Somente no plano VIP</b></p>
+    <p class="demo-caption">Instrumento de precisão: <b>Fluxo de Caixa Descontado</b> com premissas 100% ajustáveis — e um histórico com o preço teto de cada ativo que você já calculou.</p>
 		
     <div class="demo-gallery">
       <div class="demo-card reveal">
-        <div class="thumb"><img src="img/Bazin.jpg" alt="Aba Bazin com preço teto por dividendos, meta de yield e ajusda na decisão de para cada ativo" loading="lazy"></div>
+        <div class="thumb"><img src="img/Bazin.jpg" alt="Aba Bazin com preço teto por dividendos, meta de yield e ajuda na decisão para cada ativo" loading="lazy"></div>
         <div class="info"><span class="plan">Básico</span><h4>Bazin — Renda hoje</h4><p>Indica a relação entre preço atual e a referência calculada pela metodologia.</p></div>
       </div>
       <div class="demo-card reveal">
@@ -780,7 +780,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
       <!-- PRINT 3: Score Consolidado, todos os métodos -->
       <div class="demo-card reveal">
         <div class="thumb"><img src="img/SD.jpg" alt="Painel Score Consolidado, meta de alocação, upside e status final de cada ativo da carteira" loading="lazy"></div>
-        <div class="info"><span class="plan">VIP</span><h4>Resumo Consolidado de Indicadores</h4><p>Reúne os resultados das diferentes metodologias em uma visão única por ativo.</p></div>
+        <div class="info"><span class="plan">VIP</span><h4>Resumo Consolidado de Indicadores</h4><p>Mostra, por ativo, quais métodos tiveram os critérios atendidos, quais não se aplicam ao setor, o custo da posição e o valor de mercado.</p></div>
       </div>
       <!-- PRINT 4: Radar Ações com as oportunidades do dia -->
       <div class="demo-card reveal">
@@ -1094,7 +1094,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
         <p>Comecei a investir aos 18 anos, mas foi aos 31 que passei a me aprofundar de verdade nos estudos sobre investimentos. Desde fevereiro de 2025 venho me dedicando intensamente à análise de ações, FIIs e às metodologias de valuation.</p>
         <p>Na prática, aprendi uma coisa importante: seguir opiniões de outras pessoas sem entender os números pode custar caro.</p>
         <p>Foi justamente essa experiência que me levou a estudar mais, testar diferentes formas de análise e começar a criar minhas próprias planilhas para descobrir uma pergunta fundamental antes de um investimento: “O preço que estão cobrando faz sentido?”</p>
-        <p>Durante esse processo, conheci ferramentas de análise disponíveis no mercado e percebi que muitas tinham custos que não fazem sentido para todo investidor. Então comecei a construir minha própria solução. Há cerca de 5 meses nasceu o Cockpit do Investidor.</p>
+        <p>Durante esse processo, conheci ferramentas de análise disponíveis no mercado e percebi que muitas tinham custos que não fazem sentido para todo investidor. Então comecei a construir minha própria solução. Em 2026 nasceu o Cockpit do Investidor.</p>
         <p>A ideia era criar uma ferramenta automatizada que fizesse os cálculos, organizasse os dados e reunisse diferentes metodologias em um único painel — sem exigir que o investidor precisasse ficar construindo fórmulas ou atualizando tudo manualmente. Hoje utilizo o Cockpit nas minhas próprias análises para estudar novos ativos e acompanhar meus investimentos.</p>
         <p>Sou analista de operações e Técnico em Finanças pelo Instituto Federal. Fui desenvolvedor e continuo estudando e aprimorando a ferramenta todos os dias.</p>
         <div class="founder-close">
@@ -1122,7 +1122,7 @@ footer{background:var(--navy-950); color:rgba(244,241,232,0.55); padding:56px 0 
       <div class="seal"><span class="n">7</span><span class="t">Dias de<br>Garantia</span></div>
       <div>
         <h3>Teste os instrumentos sem risco por 7 dias</h3>
-        <p>Se nos primeiros 7 dias você não conseguir calcular o valuation de uma única ação com o Cockpit, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
+        <p>Teste por 7 dias. Se não fizer sentido para você, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</p>
       </div>
     </div>
   </div>
